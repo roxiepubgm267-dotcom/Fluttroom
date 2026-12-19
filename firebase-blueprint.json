@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Authenticated user's synced studio preferences (language and snow animation).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Selected BCP-47 language code (e.g. tr, en, ar, zh-CN)."
+        },
+        "snow": {
+          "type": "boolean",
+          "description": "Whether falling snow animation is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": ["ownerId", "language", "snow", "createdAt", "updatedAt"]
+    },
+    "UserPreset": {
+      "title": "UserPreset",
+      "description": "Custom color/light preset saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Display name of the custom preset."
+        },
+        "tone": {
+          "type": "object",
+          "description": "Map of numeric tone adjustments (exp, con, hi, sh, wh, bl, dh, temp, tint, vib, sat, tex, cla, vig, gr, shp, nr, h, s, l)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preset was created."
+        }
+      },
+      "required": ["ownerId", "name", "tone", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-only preferences document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/UserPreset" },
+      "description": "Owner-only custom photo editing presets subcollection."
+    }
+  }
+}

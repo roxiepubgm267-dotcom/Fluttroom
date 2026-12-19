@@ -1,0 +1,6 @@
+{
+  "name": "Kar Işığı · Fotoğraf Stüdyosu",
+  "description": "Yeni yıl temalı, tamamen ücretsiz, çevrimdışı çalışan ve isteğe bağlı Gemini yapay zekâ destekli fotoğraf düzenleme stüdyosu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

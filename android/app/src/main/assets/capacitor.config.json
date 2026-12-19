@@ -1,0 +1,32 @@
+{
+	"appId": "com.fluttroom.studio",
+	"appName": "Fluttroom",
+	"webDir": "dist",
+	"backgroundColor": "#0c1f19",
+	"server": {
+		"androidScheme": "https",
+		"iosScheme": "capacitor"
+	},
+	"ios": {
+		"contentInset": "never",
+		"backgroundColor": "#0c1f19",
+		"allowsLinkPreview": false
+	},
+	"android": {
+		"backgroundColor": "#0c1f19",
+		"allowMixedContent": false,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 0,
+			"backgroundColor": "#0c1f19",
+			"showSpinner": false
+		},
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#0c1f19",
+			"overlaysWebView": true
+		}
+	}
+}
